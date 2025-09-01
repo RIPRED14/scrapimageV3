@@ -1,10 +1,10 @@
+import os
+import logging
 import requests
 from bs4 import BeautifulSoup
-import os
 from urllib.parse import urljoin
-import logging
-
-# Configure logging
+import xml.etree.ElementTree as ET
+import csv
 logging.basicConfig(level=logging.INFO, filename='app.log', filemode='a',
                     format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -43,12 +43,33 @@ def get_product_details(product_url):
         img_tag = soup.find('img', class_='img_slide_produit')
         if img_tag and img_tag.get('data-zoom'):
             relative_url = img_tag['data-zoom']
-            absolute_url = urljoin(BASE_URL, relative_url.lstrip('./'))
-            return absolute_url, product_name, product_ref, None
-        og_image = soup.find('meta', property='og:image')
-        if og_image and og_image.get('content'):
-            return og_image['content'], product_name, product_ref, None
-        return None, product_name, product_ref, "Image URL not found."
+            image_url = urljoin(BASE_URL, relative_url.lstrip('./'))
+        else:
+            og_image = soup.find('meta', property='og:image')
+            if og_image and og_image.get('content'):
+                image_url = og_image['content']
+            else:
+                image_url = None
+
+        ingredients = 'N/A'
+        ingredients_tag = soup.find('div', class_='ingredients')
+        if ingredients_tag:
+            p_tag = ingredients_tag.find('p')
+            if p_tag:
+                ingredients = p_tag.text.strip()
+
+        nutritional_values = {}
+        nutri_section_h2 = soup.find('h2', string='Valeurs nutritionnelles moyennes pour 100g')
+        if nutri_section_h2:
+            ul_tag = nutri_section_h2.find_next_sibling('ul')
+            if ul_tag:
+                for li in ul_tag.find_all('li'):
+                    text = li.get_text(strip=True)
+                    if ':' in text:
+                        key, value = text.split(':', 1)
+                        nutritional_values[key.strip()] = value.strip()
+
+        return image_url, product_name, product_ref, ingredients, nutritional_values
     except requests.exceptions.RequestException as e:
         logging.error(f"Error fetching product details from {product_url}: {e}")
         return None, None, None, str(e)
@@ -70,6 +91,22 @@ def download_image(image_url, folder_path, product_name, product_ref):
     except requests.exceptions.RequestException as e:
         logging.error(f"Error downloading image {image_url}: {e}")
         return None
+
+def save_to_csv(data, filename='products.csv'):
+    file_exists = os.path.isfile(filename)
+    with open(filename, 'a', newline='', encoding='utf-8') as csvfile:
+        fieldnames = ['Product Name', 'Product Reference', 'Image URL', 'Ingredients', 'Nutritional Values']
+        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+
+        # Format ingredients and nutritional values for better CSV readability
+        if isinstance(data.get('Ingredients'), list):
+            data['Ingredients'] = '; '.join(data['Ingredients'])
+        if isinstance(data.get('Nutritional Values'), dict):
+            data['Nutritional Values'] = '; '.join([f"{k}: {v}" for k, v in data['Nutritional Values'].items()])
+
+        if not file_exists:
+            writer.writeheader()
+        writer.writerow(data)
 
 def main(num_processes, output_callback, stop_event, image_dir):
     logging.info(f"Scraper started with {num_processes} processes.")
@@ -93,21 +130,32 @@ def main(num_processes, output_callback, stop_event, image_dir):
         full_url = urljoin(BASE_URL, link)
         logging.info(f"Processing {full_url}")
         output_callback(f"Scrapping {full_url}\n")
-        image_url, product_name, product_ref, error_message = get_product_details(full_url)
+        image_url, product_name, product_ref, ingredients, nutritional_values = get_product_details(full_url)
 
-        if error_message:
-            output_callback(f"Could not get details for {full_url}: {error_message}\n")
-            logging.warning(f"Could not get details for {full_url}: {error_message}")
-            continue
+        if product_name:
+            output_callback(f"Product: {product_name}, Ref: {product_ref}\n")
+            output_callback(f"Ingredients: {ingredients}\n")
+            output_callback(f"Nutritional Values: {nutritional_values}\n")
 
-        if product_name and image_url:
-            logging.info(f"Downloading image for {product_name}")
-            output_callback(f"Downloading image for {product_name}...\n")
-            image_path = download_image(image_url, image_dir, product_name, product_ref)
-            if image_path:
-                output_callback(f"Image saved to {image_path}\n")
+            product_data = {
+                'Product Name': product_name,
+                'Product Reference': product_ref,
+                'Image URL': image_url,
+                'Ingredients': ingredients,
+                'Nutritional Values': nutritional_values
+            }
+            save_to_csv(product_data)
+
+            if image_url:
+                logging.info(f"Downloading image for {product_name}")
+                output_callback(f"Downloading image for {product_name}...\n")
+                image_path = download_image(image_url, image_dir, product_name, product_ref)
+                if image_path:
+                    output_callback(f"Image saved to {image_path}\n")
+                else:
+                    output_callback(f"Failed to download image for {product_name}\n")
             else:
-                output_callback(f"Failed to download image for {product_name}\n")
+                output_callback(f"Image URL not found for {product_name}\n")
         else:
             output_callback(f"Could not get details for {full_url}\n")
 

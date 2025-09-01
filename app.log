@@ -1,19 +1,31 @@
-2025-08-20 21:55:08,761 - INFO - Application started
-2025-08-20 21:55:29,577 - INFO - Run Scraper button clicked
-2025-08-20 21:55:29,579 - INFO - Starting _execute_scraper thread
-2025-08-20 21:55:29,579 - INFO - Scraper started with 8 processes.
-2025-08-20 21:55:30,561 - INFO - Processing https://www.agidra.com/grossiste-vin-rose-grenache-bag-in-box-5l/produit-4020052.html
-2025-08-20 21:55:31,071 - INFO - Downloading image for Vin Rosé Grenache Bag in Box 5l 72 Bag in box x 5 litres
-2025-08-20 21:55:31,472 - INFO - Processing https://www.agidra.com/grossiste-vin-blanc-igp-d-oc-chardonnay-bio-bouteille-75cl/produit-401009.html
-2025-08-20 21:55:32,492 - INFO - Downloading image for Vin blanc IGP d'OC Chardonnay BIO bouteille 75cl CT 6 BOUT
-2025-08-20 21:55:32,828 - INFO - Processing https://www.agidra.com/grossiste-pruneaux-denoyautes-33/44/produit-801902.html
-2025-08-20 21:55:33,277 - INFO - Downloading image for Pruneaux dénoyautés 33/44 Carton de4x2.5 kg
-2025-08-20 21:55:33,806 - INFO - Processing https://www.agidra.com/grossiste-vin-blanc-cuisine-bouteille-25cl-gaston-foucart/produit-401002.html
-2025-08-20 21:55:35,363 - INFO - Downloading image for Vin blanc Cuisine  bouteille 25cl Gaston Foucart CT 24 BOUT
-2025-08-20 21:55:35,716 - INFO - Processing https://www.agidra.com/grossiste-vin-rouge-aop-cotes-du-rhone-vil-plan-de-dieu-75cl/produit-403174.html
-2025-08-20 21:55:36,549 - INFO - Downloading image for Vin rouge AOP Côtes du Rhône vil Plan de dieu 75cl CT 6 BOUT
-2025-08-20 21:55:36,849 - INFO - Processing https://www.agidra.com/grossiste-biere-triple-hopflod-bouteille-75cl/produit-370043.html
-2025-08-20 21:55:37,486 - INFO - Downloading image for Bière triple Hopflod bouteille 75cl CT 12
-2025-08-20 21:55:37,808 - INFO - Scraper stopped by user.
-2025-08-20 21:55:37,808 - INFO - Scraping finished.
-2025-08-20 21:55:37,808 - INFO - _execute_scraper thread finished
+2025-08-31 16:45:29,831 - INFO - Application started
+2025-08-31 16:46:12,454 - INFO - Run Scraper button clicked
+2025-08-31 16:46:12,455 - INFO - Starting _execute_scraper thread
+2025-08-31 16:46:12,455 - INFO - Scraper started with 8 processes.
+2025-08-31 16:46:13,274 - INFO - Processing https://www.agidra.com/grossiste-vin-rose-grenache-bag-in-box-5l/produit-4020052.html
+2025-08-31 16:46:13,594 - INFO - Downloading image for Vin Rosé Grenache Bag in Box 5l 72 Bag in box x 5 litres
+2025-08-31 16:46:13,601 - INFO - Processing https://www.agidra.com/grossiste-vin-blanc-igp-d-oc-chardonnay-bio-bouteille-75cl/produit-401009.html
+2025-08-31 16:46:14,513 - INFO - Downloading image for Vin blanc IGP d'OC Chardonnay BIO bouteille 75cl CT 6 BOUT
+2025-08-31 16:46:14,513 - INFO - Processing https://www.agidra.com/grossiste-pruneaux-denoyautes-33/44/produit-801902.html
+2025-08-31 16:46:14,836 - INFO - Downloading image for Pruneaux dénoyautés 33/44 Carton de4x2.5 kg
+2025-08-31 16:46:14,842 - INFO - Processing https://www.agidra.com/grossiste-vin-blanc-cuisine-bouteille-25cl-gaston-foucart/produit-401002.html
+2025-08-31 16:46:16,335 - INFO - Downloading image for Vin blanc Cuisine  bouteille 25cl Gaston Foucart CT 24 BOUT
+2025-08-31 16:46:16,342 - INFO - Processing https://www.agidra.com/grossiste-vin-rouge-aop-cotes-du-rhone-vil-plan-de-dieu-75cl/produit-403174.html
+2025-08-31 16:46:16,972 - INFO - Downloading image for Vin rouge AOP Côtes du Rhône vil Plan de dieu 75cl CT 6 BOUT
+2025-08-31 16:46:16,984 - INFO - Processing https://www.agidra.com/grossiste-biere-triple-hopflod-bouteille-75cl/produit-370043.html
+2025-08-31 16:46:17,578 - INFO - Downloading image for Bière triple Hopflod bouteille 75cl CT 12
+2025-08-31 16:46:17,584 - INFO - Processing https://www.agidra.com/grossiste-biere-ambree-hopflod-bouteille-75cl/produit-370023.html
+2025-08-31 16:46:18,144 - INFO - Downloading image for Bière ambrée  Hopflod bouteille 75cl CT 12
+2025-08-31 16:46:18,152 - INFO - Processing https://www.agidra.com/grossiste-ciboulette-deshydratee-flacon-5g-bedros/produit-809476.html
+2025-08-31 16:46:18,650 - INFO - Downloading image for Ciboulette déshydratée flacon 5g Bédros CT 10 FLAC 5 gr
+2025-08-31 16:46:18,654 - INFO - Processing https://www.agidra.com/grossiste-feuilles-de-brick-special-samoussas-paquet-150g/produit-810512.html
+2025-08-31 16:46:19,062 - INFO - Downloading image for Feuilles de brick spécial Samoussas paquet 150g  COL de 20 SCH
+2025-08-31 16:46:19,072 - INFO - Processing https://www.agidra.com/grossiste-bonbons-bubblizz-mini-surf/produit-809559.html
+2025-08-31 16:46:19,424 - INFO - Downloading image for Bonbons Bubblizz mini surf CT DE 6x2kg
+2025-08-31 16:46:19,432 - INFO - Processing https://www.agidra.com/grossiste-pralines-rouges-12-amandes/produit-071072.html
+2025-08-31 16:46:19,912 - INFO - Downloading image for Pralines rouges 12% amandes SAC DE 2.5 KG
+2025-08-31 16:46:19,922 - INFO - Processing https://www.agidra.com/grossiste-filets-maquereaux-grilles-au-naturel-bte-pne-120g/produit-808059.html
+2025-08-31 16:46:20,964 - INFO - Downloading image for Filets maquereaux grillés au naturel bte pne 120g CT DE 24 BTE
+2025-08-31 16:46:20,973 - INFO - Scraper stopped by user.
+2025-08-31 16:46:20,982 - INFO - Scraping finished.
+2025-08-31 16:46:20,982 - INFO - _execute_scraper thread finished
