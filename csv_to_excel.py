@@ -7,8 +7,3 @@ def convert_csv_to_excel(csv_file, excel_file):
         print(f"Successfully converted {csv_file} to {excel_file}")
     except Exception as e:
         print(f"Error converting CSV to Excel: {e}")
-
-if __name__ == "__main__":
-    csv_file_path = "products.csv"
-    excel_file_path = "products.xlsx"
-    convert_csv_to_excel(csv_file_path, excel_file_path)

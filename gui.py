@@ -6,6 +6,7 @@ import os
 import sys
 from multiprocessing import freeze_support
 import logging
+import csv
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, filename='app.log', filemode='w',
@@ -13,6 +14,7 @@ logging.basicConfig(level=logging.INFO, filename='app.log', filemode='w',
 
 try:
     from scrapaga import main as run_scraper_main
+    from csv_to_excel import convert_csv_to_excel
 except ImportError:
     logging.error("Failed to import run_scraper_main from scrapaga")
     run_scraper_main = None
@@ -49,15 +51,18 @@ class ScraperGUI(tk.Tk):
         self.stop_button = ttk.Button(self.controls_frame, text="Stop Scraper", command=self.stop_scraper, state=tk.DISABLED)
         self.stop_button.grid(row=0, column=1, padx=5, pady=5)
 
+        self.open_excel_button = ttk.Button(self.controls_frame, text="Open Excel File", command=self.open_excel, state=tk.DISABLED)
+        self.open_excel_button.grid(row=0, column=2, padx=5, pady=5)
+
         self.view_images_button = ttk.Button(self.controls_frame, text="View Images", command=self.view_images)
-        self.view_images_button.grid(row=0, column=2, padx=5, pady=5)
+        self.view_images_button.grid(row=0, column=3, padx=5, pady=5)
 
         self.processors_label = ttk.Label(self.controls_frame, text="Processes:")
-        self.processors_label.grid(row=0, column=3, padx=(10, 2), pady=5)
+        self.processors_label.grid(row=0, column=4, padx=(10, 2), pady=5)
 
         self.processors_var = tk.StringVar(value=os.cpu_count())
         self.processors_entry = ttk.Entry(self.controls_frame, textvariable=self.processors_var, width=5)
-        self.processors_entry.grid(row=0, column=4, padx=5, pady=5)
+        self.processors_entry.grid(row=0, column=5, padx=5, pady=5)
 
         # --- Output Frame ---
         self.output_frame = ttk.LabelFrame(self.main_frame, text="Output", padding="10")
@@ -80,6 +85,7 @@ class ScraperGUI(tk.Tk):
         self.threaded_output_append("Scraping in progress...\n")
         self.run_button.config(state=tk.DISABLED)
         self.stop_button.config(state=tk.NORMAL)
+        self.open_excel_button.config(state=tk.DISABLED)
         self.stop_event.clear()
 
         num_processes = int(self.processors_entry.get())
@@ -105,11 +111,45 @@ class ScraperGUI(tk.Tk):
     def on_scraper_finish(self):
         self.run_button.config(state=tk.NORMAL)
         self.stop_button.config(state=tk.DISABLED)
+        self.open_excel_button.config(state=tk.DISABLED)
         self.threaded_output_append("Scraping finished or stopped.\n")
+        
+        # Check if the CSV exists and is not empty
+        if os.path.exists('products.csv') and os.path.getsize('products.csv') > 0:
+            try:
+                # Check if the CSV has more than just the header
+                with open('products.csv', 'r', newline='', encoding='utf-8') as f:
+                    reader = csv.reader(f)
+                    try:
+                        header = next(reader)
+                        first_row = next(reader)
+                        has_data = True
+                    except StopIteration:
+                        has_data = False
+
+                if has_data:
+                    self.threaded_output_append("Converting CSV to Excel...\n")
+                    convert_csv_to_excel('products.csv', 'products.xlsx')
+                    self.threaded_output_append("Conversion to Excel successful.\n")
+                    self.open_excel_button.config(state=tk.NORMAL)
+                else:
+                    self.threaded_output_append("products.csv only contains a header. No Excel file created.\n")
+            except Exception as e:
+                self.threaded_output_append(f"Error during conversion: {e}\n")
+        else:
+            self.threaded_output_append("products.csv not found or is empty. No Excel file created.\n")
 
     def stop_scraper(self):
         if self.scraper_thread and self.scraper_thread.is_alive():
             self.stop_event.set()
+            self.threaded_output_append("Stopping scraper...\n")
+
+    def open_excel(self):
+        excel_path = get_resource_path('products.xlsx')
+        if os.path.exists(excel_path):
+            os.startfile(excel_path)
+        else:
+            messagebox.showerror("File Not Found", "The Excel file does not exist yet.")
 
     def view_images(self):
         image_dir = get_resource_path('product_images')
