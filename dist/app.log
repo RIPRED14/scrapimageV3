@@ -1,15 +1,21 @@
-2025-09-03 05:35:02,459 - INFO - Application started
-2025-09-03 05:35:04,465 - INFO - Run Scraper button clicked
-2025-09-03 05:35:04,465 - INFO - Starting _execute_scraper thread
-2025-09-03 05:35:04,465 - INFO - Scraper started with 8 processes.
-2025-09-03 05:35:05,340 - INFO - Processing https://www.agidra.com/grossiste-vin-rose-grenache-bag-in-box-5l/produit-4020052.html
-2025-09-03 05:35:05,745 - INFO - Downloading image for Vin Rosé Grenache Bag in Box 5l 72 Bag in box x 5 litres
-2025-09-03 05:35:05,761 - INFO - Processing https://www.agidra.com/grossiste-vin-blanc-igp-d-oc-chardonnay-bio-bouteille-75cl/produit-401009.html
-2025-09-03 05:35:06,744 - INFO - Downloading image for Vin blanc IGP d'OC Chardonnay BIO bouteille 75cl CT 6 BOUT
-2025-09-03 05:35:06,745 - INFO - Processing https://www.agidra.com/grossiste-pruneaux-denoyautes-33/44/produit-801902.html
-2025-09-03 05:35:09,016 - INFO - Downloading image for Pruneaux dénoyautés 33/44 Carton de4x2.5 kg
-2025-09-03 05:35:09,021 - INFO - Processing https://www.agidra.com/grossiste-vin-blanc-cuisine-bouteille-25cl-gaston-foucart/produit-401002.html
-2025-09-03 05:35:11,667 - INFO - Downloading image for Vin blanc Cuisine  bouteille 25cl Gaston Foucart CT 24 BOUT
-2025-09-03 05:35:11,683 - INFO - Scraper stopped by user.
-2025-09-03 05:35:11,683 - INFO - Scraping finished.
-2025-09-03 05:35:11,683 - INFO - _execute_scraper thread finished
+2025-09-03 15:42:08,962 - INFO - Application started
+2025-09-03 15:42:12,676 - INFO - Run Scraper button clicked
+2025-09-03 15:42:12,676 - INFO - Starting _execute_scraper thread
+2025-09-03 15:42:12,676 - INFO - Scraper started with 8 processes.
+2025-09-03 15:42:13,654 - INFO - Processing https://www.agidra.com/grossiste-vin-rose-grenache-bag-in-box-5l/produit-4020052.html
+2025-09-03 15:42:14,044 - INFO - Downloading image for Vin Rosé Grenache Bag in Box 5l 72 Bag in box x 5 litres
+2025-09-03 15:42:14,192 - INFO - Processing https://www.agidra.com/grossiste-vin-blanc-igp-d-oc-chardonnay-bio-bouteille-75cl/produit-401009.html
+2025-09-03 15:42:15,150 - INFO - Downloading image for Vin blanc IGP d'OC Chardonnay BIO bouteille 75cl CT 6 BOUT
+2025-09-03 15:42:15,280 - INFO - Processing https://www.agidra.com/grossiste-pruneaux-denoyautes-33/44/produit-801902.html
+2025-09-03 15:42:15,621 - INFO - Downloading image for Pruneaux dénoyautés 33/44 Carton de4x2.5 kg
+2025-09-03 15:42:15,806 - INFO - Processing https://www.agidra.com/grossiste-vin-blanc-cuisine-bouteille-25cl-gaston-foucart/produit-401002.html
+2025-09-03 15:42:17,304 - INFO - Downloading image for Vin blanc Cuisine  bouteille 25cl Gaston Foucart CT 24 BOUT
+2025-09-03 15:42:17,443 - INFO - Processing https://www.agidra.com/grossiste-vin-rouge-aop-cotes-du-rhone-vil-plan-de-dieu-75cl/produit-403174.html
+2025-09-03 15:42:18,100 - INFO - Downloading image for Vin rouge AOP Côtes du Rhône vil Plan de dieu 75cl CT 6 BOUT
+2025-09-03 15:42:18,218 - INFO - Processing https://www.agidra.com/grossiste-biere-triple-hopflod-bouteille-75cl/produit-370043.html
+2025-09-03 15:42:18,804 - INFO - Downloading image for Bière triple Hopflod bouteille 75cl CT 12
+2025-09-03 15:42:18,931 - INFO - Processing https://www.agidra.com/grossiste-biere-ambree-hopflod-bouteille-75cl/produit-370023.html
+2025-09-03 15:42:19,567 - INFO - Downloading image for Bière ambrée  Hopflod bouteille 75cl CT 12
+2025-09-03 15:42:19,696 - INFO - Scraper stopped by user.
+2025-09-03 15:42:19,702 - INFO - Scraping finished.
+2025-09-03 15:42:19,702 - INFO - _execute_scraper thread finished
